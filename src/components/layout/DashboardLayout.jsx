@@ -8,6 +8,7 @@ import {
   Users,
   FileBarChart,
   Settings,
+  ClipboardCheck,
   Layers, 
   ArrowLeft, 
   Bell, 
@@ -31,6 +32,7 @@ export const DashboardLayout = () => {
   // 7 Required Navigation Items
   const navItems = [
     { name: 'Overview', href: '/dashboard', icon: LayoutDashboard },
+    { name: 'Onboarding', href: '/admin/onboarding', icon: ClipboardCheck, badge: 'New' },
     { name: 'Inventory', href: '/inventory', icon: Package, badge: 'Low Stock' },
     { name: 'Orders', href: '/orders', icon: ShoppingCart, badge: '14 Active' },
     { name: 'Sales', href: '/sales', icon: TrendingUp },
@@ -42,8 +44,11 @@ export const DashboardLayout = () => {
   // Dynamic Page Title
   const getPageTitle = () => {
     switch (location.pathname) {
+      case '/admin':
       case '/dashboard':
         return 'Executive Overview';
+      case '/admin/onboarding':
+        return 'Customer Onboarding Applications';
       case '/inventory':
         return 'Inventory Management';
       case '/orders':

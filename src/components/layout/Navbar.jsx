@@ -16,10 +16,11 @@ export const Navbar = () => {
   const location = useLocation();
 
   const navigation = [
-    { name: 'Home', href: '/' },
+    { name: 'Home', href: '/customer-dashboard' },
     { name: 'About Us', href: '/about' },
     { name: 'Services', href: '/services' },
     { name: 'ERP Solutions', href: '/solutions' },
+    { name: 'Customer Onboarding', href: '/customer-onboarding' },
     { name: 'Contact', href: '/contact' },
   ];
 

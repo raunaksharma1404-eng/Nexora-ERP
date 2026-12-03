@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Users, X, LockKeyhole, Mail } from 'lucide-react';
 
 function CustomerLogin({ onClose }) {
@@ -8,6 +8,14 @@ function CustomerLogin({ onClose }) {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+
+  const handleClose = () => {
+    if (onClose) {
+      onClose();
+    } else {
+      navigate('/');
+    }
+  };
 
   const handleLogin = (e) => {
     e.preventDefault();
@@ -22,7 +30,7 @@ function CustomerLogin({ onClose }) {
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm px-4 py-6"
-      onClick={onClose}
+      onClick={handleClose}
     >
       <div
         className="relative w-full max-w-md rounded-3xl bg-white p-8 shadow-2xl"
@@ -31,7 +39,7 @@ function CustomerLogin({ onClose }) {
         {/* Close Button */}
         <button
           type="button"
-          onClick={onClose}
+          onClick={handleClose}
           className="absolute right-5 top-5 rounded-full p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-800"
         >
           <X size={20} />
@@ -108,7 +116,14 @@ function CustomerLogin({ onClose }) {
 
         </form>
 
-        <p className="mt-6 text-center text-xs text-slate-400">
+        <p className="mt-5 text-center text-xs text-slate-500">
+          New to Nexora?{' '}
+          <Link to="/customer-onboarding" className="font-semibold text-blue-700 hover:underline">
+            Start Customer Onboarding
+          </Link>
+        </p>
+
+        <p className="mt-3 text-center text-xs text-slate-400">
           Customer Access · Nexora ERP
         </p>
       </div>

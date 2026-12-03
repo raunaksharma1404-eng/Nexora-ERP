@@ -68,6 +68,9 @@ export const Footer = () => {
                 <Link to="/solutions" className="text-enterprise-300 hover:text-white transition-colors">ERP Platforms</Link>
               </li>
               <li>
+                <Link to="/customer-onboarding" className="text-enterprise-300 hover:text-white transition-colors">Customer Onboarding</Link>
+              </li>
+              <li>
                 <Link to="/contact" className="text-enterprise-300 hover:text-white transition-colors">Contact Consulting Team</Link>
               </li>
             </ul>

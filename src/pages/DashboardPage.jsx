@@ -1,5 +1,6 @@
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Users,
   BriefcaseBusiness,
@@ -8,10 +9,17 @@ import {
   ArrowUpRight,
   ArrowDownRight,
   Clock,
-  CheckCircle2
+  CheckCircle2,
+  ClipboardCheck
 } from 'lucide-react';
+import { getAllOnboardingApplications } from '../services/onboardingService';
 
 const DashboardPage = () => {
+  const [onboardingApps, setOnboardingApps] = useState([]);
+
+  useEffect(() => {
+    setOnboardingApps(getAllOnboardingApplications());
+  }, []);
 
   const stats = [
     {
@@ -162,6 +170,75 @@ const DashboardPage = () => {
           </table>
         </div>
 
+      </div>
+
+      {/* Customer Onboarding Applications Summary */}
+      <div className="bg-white rounded-xl border border-enterprise-200 shadow-subtle">
+        <div className="p-5 border-b border-enterprise-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div className="flex items-center gap-2">
+              <ClipboardCheck size={18} className="text-brand-blue" />
+              <h3 className="font-bold text-brand-navy">
+                Customer Onboarding Applications
+              </h3>
+            </div>
+            <p className="text-xs text-enterprise-500 mt-1">
+              Latest customer registrations saved locally alongside demonstration samples.
+            </p>
+          </div>
+          <Link
+            to="/admin/onboarding"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-blue hover:text-brand-blue-hover"
+          >
+            <span>Manage All Onboarding ({onboardingApps.length})</span>
+            <ArrowUpRight size={15} />
+          </Link>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm text-left">
+            <thead className="bg-enterprise-50 text-enterprise-500 text-xs">
+              <tr>
+                <th className="p-4">Reference ID</th>
+                <th className="p-4">Company</th>
+                <th className="p-4">ERP Solution</th>
+                <th className="p-4">Source</th>
+                <th className="p-4">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {onboardingApps.slice(0, 4).map((app) => (
+                <tr key={app.referenceId} className="border-t border-enterprise-100 text-xs">
+                  <td className="p-4 font-mono font-semibold text-brand-blue">
+                    {app.referenceId}
+                  </td>
+                  <td className="p-4 font-semibold text-brand-navy">
+                    {app.businessInfo.companyName}
+                  </td>
+                  <td className="p-4 text-enterprise-600">
+                    {app.erpRequirements.erpSolution}
+                  </td>
+                  <td className="p-4">
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                        app.isDemo
+                          ? 'bg-amber-100 text-amber-800'
+                          : 'bg-emerald-100 text-emerald-800'
+                      }`}
+                    >
+                      {app.isDemo ? 'Demo Sample' : 'Customer Submission'}
+                    </span>
+                  </td>
+                  <td className="p-4">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-brand-blue">
+                      {app.status}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       {/* Bottom Activity Section */}

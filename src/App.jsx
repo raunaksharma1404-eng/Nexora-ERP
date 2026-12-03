@@ -28,6 +28,8 @@ import SalesPage from './pages/SalesPage';
 import CustomersPage from './pages/CustomersPage';
 import ReportsPage from './pages/ReportsPage';
 import SettingsPage from './pages/SettingsPage';
+import CustomerOnboarding from './pages/CustomerOnboarding';
+import AdminOnboardingPage from './pages/AdminOnboardingPage';
 
 function App() {
   return (
@@ -47,12 +49,16 @@ function App() {
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/login" element={<Login />} />
           <Route path="/customer-login" element={<CustomerLogin />} />
-        
+        <Route
+        path="/customer-onboarding"
+  element={<CustomerOnboarding />}
+/>
         </Route>
 
         {/* Admin Dashboard */}
         <Route element={<DashboardLayout />}>
           <Route path="/admin" element={<DashboardPage />} />
+          <Route path="/admin/onboarding" element={<AdminOnboardingPage />} />
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/inventory" element={<InventoryPage />} />
           <Route path="/orders" element={<OrdersPage />} />
